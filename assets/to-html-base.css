@@ -1,0 +1,256 @@
+/* ============================================================================
+   to-html-base.css — design tokens & primitives for every /to-html artifact
+   ----------------------------------------------------------------------------
+   Inlined verbatim at the top of every artifact's <style> block. Artifact-
+   or recipe-specific overrides go BELOW this block in the same <style> tag.
+
+   Aesthetic: "simple, elegant, Figma-leaning." Restrained cool-neutral
+   palette, single blue accent, system fonts, 8pt rhythm, hairline borders,
+   subtle single-layer shadow. Light mode is the only mode here — dark must
+   be opted into via $ARGUMENTS at the call site.
+
+   To change taste system-wide, edit this file. Recipes and artifacts must
+   reference these tokens (var(--success), var(--font-sans), etc.) instead
+   of inlining hex/font literals so changes flow through cleanly.
+   ============================================================================ */
+
+:root {
+  /* === Neutrals (cool gray ramp — zinc-leaning) === */
+  --bg:        #fafafa;
+  --surface:   #ffffff;
+  --surface-2: #f4f4f5;
+  --ink:       #18181b;
+  --ink-2:     #3f3f46;
+  --muted:     #71717a;
+  --muted-2:   #a1a1aa;
+  --line:      #e4e4e7;
+  --line-2:    #d4d4d8;
+
+  /* === Single accent slot (overridable per project) === */
+  --accent:      #2563eb;
+  --accent-deep: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-line: #bfdbfe;
+
+  /* === Semantic — use only for status, not decoration === */
+  --success: #16a34a; --success-bg: #f0fdf4; --success-line: #bbf7d0;
+  --warning: #d97706; --warning-bg: #fffbeb; --warning-line: #fde68a;
+  --danger:  #dc2626; --danger-bg:  #fef2f2; --danger-line:  #fecaca;
+  --info:    #2563eb; --info-bg:    #eff6ff; --info-line:    #bfdbfe;
+
+  /* === Typography (system stack — no remote font loads) === */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Type ramp — 4 sizes + display */
+  --t-xs:   11.5px;
+  --t-sm:   13px;
+  --t-base: 14px;
+  --t-lg:   16px;
+  --t-xl:   20px;
+  --t-2xl:  28px;
+  --t-display: clamp(28px, 5vw, 42px);
+
+  /* === Spacing — 4pt base === */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+
+  /* === Shape === */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+  --shadow: 0 1px 2px rgba(15,15,15,.04), 0 4px 12px rgba(15,15,15,.04);
+  --shadow-lg: 0 1px 2px rgba(15,15,15,.04), 0 12px 32px rgba(15,15,15,.08);
+}
+
+/* === Reset + base === */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font: var(--t-base)/1.55 var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* === Layout primitives === */
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 var(--s-6); }
+.wrap-tight { max-width: 760px; margin: 0 auto; padding: 0 var(--s-6); }
+
+/* === Type primitives === */
+.eyebrow {
+  font-size: var(--t-xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  font-weight: 600;
+}
+.display {
+  font-size: var(--t-display);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+.lede {
+  font-size: var(--t-lg);
+  color: var(--muted);
+  max-width: 68ch;
+  line-height: 1.55;
+  margin: 0;
+}
+.mono, code {
+  font-family: var(--font-mono);
+  font-size: .92em;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+}
+
+/* === Card === */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s-6);
+  box-shadow: var(--shadow);
+}
+.card + .card { margin-top: var(--s-4); }
+
+/* === Badge / pill === */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--t-xs);
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  letter-spacing: .02em;
+}
+.badge.success { background: var(--success-bg); border-color: var(--success-line); color: var(--success); }
+.badge.warning { background: var(--warning-bg); border-color: var(--warning-line); color: var(--warning); }
+.badge.danger  { background: var(--danger-bg);  border-color: var(--danger-line);  color: var(--danger); }
+.badge.info    { background: var(--info-bg);    border-color: var(--info-line);    color: var(--info); }
+.badge.recommended {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+/* === Callout === */
+.callout {
+  border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  background: var(--surface-2);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+}
+.callout.info    { background: var(--info-bg);    border-color: var(--info-line);    border-left-color: var(--info); }
+.callout.success { background: var(--success-bg); border-color: var(--success-line); border-left-color: var(--success); }
+.callout.warning { background: var(--warning-bg); border-color: var(--warning-line); border-left-color: var(--warning); }
+.callout.danger  { background: var(--danger-bg);  border-color: var(--danger-line);  border-left-color: var(--danger); }
+
+/* === Tables === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+th, td {
+  text-align: left;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* === SVG diagrams === */
+svg.diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  color: var(--ink-2);            /* sets currentColor for strokes/labels */
+  font: 500 var(--t-sm) var(--font-sans);
+}
+svg.diagram .stroke      { stroke: currentColor; fill: none; stroke-width: 1.5; }
+svg.diagram .stroke-soft { stroke: var(--line-2); fill: none; stroke-width: 1; }
+svg.diagram .fill-soft   { fill: var(--surface-2); stroke: var(--line); stroke-width: 1; }
+svg.diagram .accent      { stroke: var(--accent); fill: none; }
+svg.diagram .accent-fill { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+svg.diagram text         { fill: var(--ink-2); font-family: var(--font-sans); font-size: 12px; }
+svg.diagram .label-muted { fill: var(--muted); font-size: 11px; }
+
+/* Diagram wrapper — REQUIRED when embedding svg.diagram in an artifact.
+   Lets wide viewBoxes scale to container width without being squeezed below
+   their natural readability. Pair with <svg class="diagram"> inside.
+   See ~/.claude/assets/to-html-svg-patterns.md "Anti-patterns" table for
+   the failure modes this prevents (the min-width:600px squeeze bug, etc.). */
+.diagram-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: var(--s-4) 0;
+}
+.diagram-wrap svg.diagram {
+  width: 100%;
+  min-width: 0;   /* NEVER override with min-width: 600px+ — that's the bug */
+  height: auto;
+}
+
+/* Diagram legend — for long labels (watchdog names, flag taxonomies, cron
+   identifiers) that would clip past the viewBox edge if rendered as <text>.
+   Render HTML <ul class="diagram-legend"> UNDER the SVG, not inside it. */
+.diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--t-xs);
+  color: var(--muted);
+  list-style: none;
+  padding: var(--s-2) 0 0;
+  margin: 0;
+}
+.diagram-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.diagram-legend .swatch {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+.diagram-legend .swatch.success { background: var(--success); }
+.diagram-legend .swatch.warning { background: var(--warning); }
+.diagram-legend .swatch.danger  { background: var(--danger); }
+.diagram-legend .swatch.info    { background: var(--info); }
+.diagram-legend .swatch.muted   { background: var(--muted-2); }
+
+/* === Print niceties === */
+@media print {
+  body { background: white; }
+  .card { box-shadow: none; }
+}
